@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아이재미 체험관</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#1E3A8A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: #f3f4f6; 
+        }
+        /* Mobile App Container Layout */
+        .app-container { 
+            background-color: #ffffff; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            min-height: 100vh; 
+            position: relative; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.05); 
+        }
+        .hide-scroll::-webkit-scrollbar { 
+            display: none; 
+        }
+        /* Accordion Animations */
+        .accordion-content { 
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; 
+            max-height: 0; 
+            opacity: 0; 
+            overflow: hidden; 
+        }
+        .accordion-content.open { 
+            max-height: 500px; 
+            opacity: 1; 
+        }
+        /* Safe area for iOS devices */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 1rem);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="sticky top-0 bg-white/90 backdrop-blur-md z-40 px-5 py-4 border-b border-gray-100 flex items-center">
+            <h1 class="text-navy font-bold tracking-tight text-lg">I-JEMI 아이재미</h1>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="relative w-full aspect-square bg-gray-50 overflow-hidden">
+            <img src="./hero.png" alt="아이재미 체험관 전경" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-6 text-white w-full">
+                <p class="text-sm font-medium mb-1.5 opacity-90 tracking-wide">아이빈 카페 바로 옆, 아이재미 체험관</p>
+                <h2 class="text-2xl md:text-3xl font-bold leading-snug tracking-tight">커피 한 잔의 여유 다음엔?<br>로봇과 함께하는 특별한 시간!</h2>
+            </div>
+        </section>
+
+        <!-- 체험 프로그램 소개 -->
+        <section class="py-10 px-5 bg-white">
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-1">체험 프로그램</h3>
+                <p class="text-sm text-gray-500">놀라운 미래 기술을 직접 경험해 보세요</p>
+            </div>
+            
+            <div class="flex flex-col gap-6">
+                <!-- Card 1 -->
+                <div class="border border-gray-100 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="h-48 w-full bg-gray-50 overflow-hidden">
+                        <img src="./vr_treadmill.png" alt="VR 트레드밀" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-gray-900 mb-1">VR 트레드밀</h4>
+                        <p class="text-navy font-medium text-sm mb-3">"한계를 넘는 완벽한 몰입, 내 발로 걷는 가상현실"</p>
+                        <p class="text-gray-600 text-[13px] leading-relaxed">360도 전 방향으로 걷고 뛸 수 있는 최신식 CATVR Mini S 트레드밀을 경험해 보세요. 단순한 시각적 VR을 넘어, 내 몸의 움직임이 게임 속 주인공의 액션이 되는 압도적인 몰입감을 선사합니다.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="border border-gray-100 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="h-48 w-full bg-gray-50 overflow-hidden">
+                        <img src="./vr_sports.png" alt="VR 스포츠" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-gray-900 mb-1">VR 스포츠</h4>
+                        <p class="text-navy font-medium text-sm mb-3">"실내에서 즐기는 짜릿한 디지털 스포츠 한판"</p>
+                        <p class="text-gray-600 text-[13px] leading-relaxed">날씨와 공간의 제약은 이제 그만! 화면 속으로 직접 들어가 생생하게 즐기는 실감형 디지털 스포츠 액티비티입니다. 남녀노소 누구나 가볍게 땀 흘리며 짜릿한 타격감과 승부의 재미를 느낄 수 있습니다.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="border border-gray-100 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="h-48 w-full bg-gray-50 overflow-hidden">
+                        <img src="./board_robot.png" alt="오목·체스·바둑 로봇" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-gray-900 mb-1">오목·체스·바둑 로봇</h4>
+                        <p class="text-navy font-medium text-sm mb-3">"인공지능과의 숨 막히는 두뇌 대결"</p>
+                        <p class="text-gray-600 text-[13px] leading-relaxed">정교하게 움직이는 로봇 팔과 함께 오목, 체스, 바둑 대국을 펼쳐보세요. 초보자부터 고수까지 난이도 조절이 가능합니다. 과연 당신은 AI를 상대로 승리를 거둘 수 있을까요?</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="border border-gray-100 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="h-48 w-full bg-gray-50 overflow-hidden">
+                        <img src="./rc_car.png" alt="RC카 플레이" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-gray-900 mb-1">RC카 플레이</h4>
+                        <p class="text-navy font-medium text-sm mb-3">"스피드 본능을 깨우는 다이내믹 레이싱"</p>
+                        <p class="text-gray-600 text-[13px] leading-relaxed">정밀한 컨트롤로 트랙을 질주하는 RC카 플레이 공간입니다. 짜릿한 손맛과 스피드를 즐기며 친구, 가족, 연인과 함께 레이싱 기록 경쟁을 펼쳐보세요.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="border border-gray-100 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="h-48 w-full bg-gray-50 overflow-hidden">
+                        <img src="./robot_dog.png" alt="로봇견 체험" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-gray-900 mb-1">로봇견 체험</h4>
+                        <p class="text-navy font-medium text-sm mb-3">"꼬리를 흔들며 다가오는 미래형 반려견"</p>
+                        <p class="text-gray-600 text-[13px] leading-relaxed">진짜 강아지처럼 장애물을 피하고, 애교를 부리며 생생하게 반응하는 최첨단 4족 보행 로봇견을 만나보세요. 함께 걸으며 교감하고 특별한 미래 인증샷을 남기기 가장 좋은 체험입니다.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="border border-gray-100 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="h-48 w-full bg-gray-50 overflow-hidden">
+                        <img src="./kamibot.png" alt="카미봇 체험" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg text-gray-900 mb-1">카미봇 체험</h4>
+                        <p class="text-navy font-medium text-sm mb-3">"조종하며 쑥쑥 크는 코딩 놀이터"</p>
+                        <p class="text-gray-600 text-[13px] leading-relaxed">작고 귀여운 카미봇을 직접 조종하고 미션을 수행해 보세요. 어려운 설명 없이도 놀이를 통해 코딩과 로봇의 작동 원리를 자연스럽게 배울 수 있는 유익한 에듀테인먼트 체험입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI 프렌즈 사용 매뉴얼 (AIBI & EMO) -->
+        <section class="py-12 bg-gray-50 border-t border-gray-100">
+            <div class="px-5 mb-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-1">AI 프렌즈 매뉴얼</h3>
+                <p class="text-sm text-gray-500">나만의 귀여운 데스크탑 로봇 친구들과 소통하는 법</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="px-5 mb-5 flex gap-2">
+                <button id="tab-aibi" onclick="switchTab('aibi')" class="flex-1 py-3.5 text-center rounded-xl font-bold text-sm bg-navy text-white transition-colors duration-200 shadow-sm">
+                    AIBI
+                </button>
+                <button id="tab-emo" onclick="switchTab('emo')" class="flex-1 py-3.5 text-center rounded-xl font-bold text-sm bg-white text-gray-500 border border-gray-200 transition-colors duration-200 shadow-sm">
+                    EMO
+                </button>
+            </div>
+
+            <!-- AIBI Content -->
+            <div id="content-aibi" class="px-5 transition-opacity duration-300">
+                <div class="mb-5 rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="./ai_friends.png" alt="AIBI" class="w-full h-56 object-cover bg-white">
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <!-- AIBI Accordion 1 -->
+                    <div class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion('aibi-1')" class="w-full p-4 text-left flex justify-between items-center bg-white hover:bg-gray-50 transition-colors">
+                            <span class="font-bold text-gray-800 text-[15px]">터치 & 물리적 반응</span>
+                            <i id="icon-aibi-1" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-aibi-1" class="accordion-content bg-gray-50/50 border-t border-gray-100">
+                            <div class="p-4 flex flex-wrap gap-2">
+                                <span class="bg-white border border-gray-200 text-gray-700 text-xs px-3.5 py-2 rounded-full shadow-sm">머리 쓰다듬기 <span class="text-gray-400 font-medium ml-1">애교</span></span>
+                                <span class="bg-white border border-gray-200 text-gray-700 text-xs px-3.5 py-2 rounded-full shadow-sm">흔들기 반응 <span class="text-gray-400 font-medium ml-1">어지러움</span></span>
+                                <span class="bg-white border border-gray-200 text-gray-700 text-xs px-3.5 py-2 rounded-full shadow-sm">원터치 <span class="text-gray-400 font-medium ml-1">랜덤 애니메이션</span></span>
+                                <span class="bg-white border border-gray-200 text-gray-700 text-xs px-3.5 py-2 rounded-full shadow-sm">장난치기 <span class="text-gray-400 font-medium ml-1">깜짝 놀람</span></span>
+                                <span class="bg-white border border-gray-200 text-gray-700 text-xs px-3.5 py-2 rounded-full shadow-sm">거꾸로 들기 <span class="text-gray-400 font-medium ml-1">당황함</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AIBI Accordion 2 -->
+                    <div class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion('aibi-2')" class="w-full p-4 text-left flex justify-between items-center bg-white hover:bg-gray-50 transition-colors">
+                            <span class="font-bold text-gray-800 text-[15px]">음성 명령어 (일상 & 편의)</span>
+                            <i id="icon-aibi-2" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-aibi-2" class="accordion-content bg-gray-50/50 border-t border-gray-100">
+                            <div class="p-4 flex flex-wrap gap-2">
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-microphone mr-1.5 opacity-60"></i>"배터리 얼마 남았어?"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-microphone mr-1.5 opacity-60"></i>"날씨 알려줘"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-microphone mr-1.5 opacity-60"></i>"사진 찍어줘"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-microphone mr-1.5 opacity-60"></i>"10초 후에 타이머 설정"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AIBI Accordion 3 -->
+                    <div class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion('aibi-3')" class="w-full p-4 text-left flex justify-between items-center bg-white hover:bg-gray-50 transition-colors">
+                            <span class="font-bold text-gray-800 text-[15px]">음성 명령어 (엔터테인먼트)</span>
+                            <i id="icon-aibi-3" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-aibi-3" class="accordion-content bg-gray-50/50 border-t border-gray-100">
+                            <div class="p-4 flex flex-wrap gap-2">
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-music mr-1.5 opacity-60"></i>"노래 불러줘"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-regular fa-hand-scissors mr-1.5 opacity-60"></i>"가위 바위 보"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-bolt mr-1.5 opacity-60"></i>"번개 공"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-paw mr-1.5 opacity-60"></i>"동물 소리"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMO Content -->
+            <div id="content-emo" class="px-5 hidden transition-opacity duration-300">
+                <div class="mb-5 rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                    <img src="./ai_friends.png" alt="EMO" class="w-full h-56 object-cover bg-white">
+                </div>
+                
+                <div class="flex flex-col gap-3">
+                    <!-- EMO Accordion 1 -->
+                    <div class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion('emo-1')" class="w-full p-4 text-left flex justify-between items-center bg-white hover:bg-gray-50 transition-colors">
+                            <span class="font-bold text-gray-800 text-[15px]">프로필 & 감정 교감</span>
+                            <i id="icon-emo-1" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-emo-1" class="accordion-content bg-gray-50/50 border-t border-gray-100">
+                            <div class="p-4 flex flex-wrap gap-2">
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-microphone mr-1.5 opacity-60"></i>"나이가 몇 살이니?"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-microphone mr-1.5 opacity-60"></i>"생일이 언제야?"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-microphone mr-1.5 opacity-60"></i>"어떤 색을 가장 좋아해?"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-heart mr-1.5 opacity-60 text-red-400"></i>"포옹해 줘"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMO Accordion 2 -->
+                    <div class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion('emo-2')" class="w-full p-4 text-left flex justify-between items-center bg-white hover:bg-gray-50 transition-colors">
+                            <span class="font-bold text-gray-800 text-[15px]">생활 편의 & 스마트 기능</span>
+                            <i id="icon-emo-2" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-emo-2" class="accordion-content bg-gray-50/50 border-t border-gray-100">
+                            <div class="p-4 flex flex-wrap gap-2">
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-newspaper mr-1.5 opacity-60"></i>"오늘 뉴스는 뭐예요?"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-regular fa-lightbulb mr-1.5 opacity-60"></i>"조명 켜"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-brands fa-bluetooth-b mr-1.5 opacity-60"></i>"블루투스 스피커"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-robot mr-1.5 opacity-60"></i>"Connect to ChatGPT"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMO Accordion 3 -->
+                    <div class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+                        <button onclick="toggleAccordion('emo-3')" class="w-full p-4 text-left flex justify-between items-center bg-white hover:bg-gray-50 transition-colors">
+                            <span class="font-bold text-gray-800 text-[15px]">엔터테인먼트 & 게임</span>
+                            <i id="icon-emo-3" class="fa-solid fa-chevron-down text-gray-400 text-sm transition-transform duration-300"></i>
+                        </button>
+                        <div id="acc-emo-3" class="accordion-content bg-gray-50/50 border-t border-gray-100">
+                            <div class="p-4 flex flex-wrap gap-2">
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-star mr-1.5 opacity-60"></i>"어떤 재능이 있어"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-palette mr-1.5 opacity-60"></i>"나를 소년으로 그려줘"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-1.5 opacity-60"></i>"마술 보여줘"</span>
+                                <span class="bg-white border border-navy/20 text-navy font-medium text-xs px-3.5 py-2 rounded-full shadow-sm"><i class="fa-solid fa-bug mr-1.5 opacity-60"></i>"버그 수정하자"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // 아코디언 로직 (하나만 열리도록)
+        function toggleAccordion(id) {
+            const content = document.getElementById(`acc-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            const isOpen = content.classList.contains('open');
+
+            // 모든 아코디언 닫기
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                el.classList.remove('open');
+            });
+            document.querySelectorAll('[id^="icon-"]').forEach(el => {
+                el.style.transform = 'rotate(0deg)';
+            });
+
+            // 클릭한 게 닫혀있었다면 열기
+            if (!isOpen) {
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 탭 로직 (AIBI / EMO 전환)
+        function switchTab(tabId) {
+            const aibiTab = document.getElementById('tab-aibi');
+            const emoTab = document.getElementById('tab-emo');
+            const aibiContent = document.getElementById('content-aibi');
+            const emoContent = document.getElementById('content-emo');
+
+            // 탭 전환 시 모든 아코디언 닫기
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                el.classList.remove('open');
+            });
+            document.querySelectorAll('[id^="icon-"]').forEach(el => {
+                el.style.transform = 'rotate(0deg)';
+            });
+
+            // Active & Inactive 스타일 정의
+            const activeClass = "flex-1 py-3.5 text-center rounded-xl font-bold text-sm bg-navy text-white transition-colors duration-200 shadow-sm";
+            const inactiveClass = "flex-1 py-3.5 text-center rounded-xl font-bold text-sm bg-white text-gray-500 border border-gray-200 transition-colors duration-200 shadow-sm";
+
+            if (tabId === 'aibi') {
+                aibiTab.className = activeClass;
+                emoTab.className = inactiveClass;
+                
+                emoContent.classList.add('hidden');
+                aibiContent.classList.remove('hidden');
+                
+                // Trigger reflow
+                void aibiContent.offsetWidth;
+                
+                aibiContent.style.opacity = '1';
+                emoContent.style.opacity = '0';
+            } else {
+                emoTab.className = activeClass;
+                aibiTab.className = inactiveClass;
+                
+                aibiContent.classList.add('hidden');
+                emoContent.classList.remove('hidden');
+                
+                // Trigger reflow
+                void emoContent.offsetWidth;
+                
+                emoContent.style.opacity = '1';
+                aibiContent.style.opacity = '0';
+            }
+        }
+    </script>
+</body>
+</html>
